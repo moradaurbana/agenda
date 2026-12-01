@@ -1,0 +1,29 @@
+services:
+  morada-urbana-app:
+    build: .
+    container_name: morada-urbana-app
+    restart: unless-stopped
+    ports:
+      - "3005:3005"
+    environment:
+      - NODE_ENV=production
+      - PORT=3005
+      - N8N_WEBHOOK_URL=https://n8n.srv1485851.hstgr.cloud/webhook/agendamento
+    volumes:
+      - ./local-db.json:/app/local-db.json
+      - ./database.sqlite:/app/database.sqlite
+    networks:
+      - default
+      - n8n_default
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=n8n_default"
+      - "traefik.http.routers.morada-agenda.rule=Host(`agenda.moradaurbana.com.br`)"
+      - "traefik.http.routers.morada-agenda.entrypoints=websecure"
+      - "traefik.http.routers.morada-agenda.tls=true"
+      - "traefik.http.routers.morada-agenda.tls.certresolver=mytlschallenge"
+      - "traefik.http.services.morada-agenda.loadbalancer.server.port=3005"
+
+networks:
+  n8n_default:
+    external: true

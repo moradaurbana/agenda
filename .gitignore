@@ -1,0 +1,35 @@
+# Segredos
+.env
+.env.local
+.env.production
+.env.development
+!.env.example
+*.pem
+*.key
+
+# Banco de dados e dados reais
+database.sqlite
+*.sqlite
+*.sqlite3
+*.db
+local-db.json
+*.sql
+dump*
+
+# Dependencias e build
+node_modules/
+dist/
+build/
+.cache/
+*.log
+
+# Backups e duplicatas locais
+*.bak
+*.bak-*
+app.tar.gz
+
+# Sistema
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
